@@ -28,6 +28,14 @@ app.use(express.json())
 app.use(cors())
 const PORT = process.env.PORT;
 //=======================================================
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ message: "Database connection failed" });
+  }
+});
 app.get("/",(req,res)=>{
     res.send("Welcome To AUREN Api !")
 })
