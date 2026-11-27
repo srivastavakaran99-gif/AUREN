@@ -18,7 +18,7 @@ useEffect(() => {
 
         try {
             const response = await axios.get(
-                "http://localhost:9000/api/currency"
+                `${import.meta.env.VITE_BACKEND_URL}/api/currency`
             );
 
             if (response.data.success) {
