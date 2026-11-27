@@ -1,0 +1,17 @@
+# Logs
+logs
+*.log
+
+# Node Modules (har folder ke liye)
+node_modules/
+
+# Environment Variables (har folder ke liye)
+.env
+.env.local
+
+# Build folders
+dist/
+build/
+
+# OS files
+.DS_Store

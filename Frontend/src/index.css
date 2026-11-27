@@ -1,0 +1,454 @@
+/* @import "tailwindcss";
+
+#root {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style:normal;
+}
+@theme {
+  --color-rabbit-red: #ea2e00;
+} */
+
+/* ==============================
+   FONT IMPORTS
+================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+@import "tailwindcss";
+
+
+/* ==============================
+   GLOBAL DESIGN SYSTEM - AUREN
+================================ */
+
+:root {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+
+  color: #111827;
+  background: #f8f7ff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  scroll-behavior: smooth;
+
+  /* AUREN Brand Colors */
+  --auren-primary: #4f46e5;
+  --auren-secondary: #7c3aed;
+  --auren-accent: #ec4899;
+
+  /* Background Colors */
+  --auren-bg: #f8f7ff;
+  --auren-surface: #ffffff;
+  --auren-soft-purple: #f3f0ff;
+  --auren-soft-pink: #fff1f7;
+
+  /* Shadows */
+  --auren-shadow:
+    0 10px 35px rgba(79, 70, 229, 0.07);
+
+  --auren-shadow-hover:
+    0 20px 45px rgba(79, 70, 229, 0.14);
+}
+
+
+/* ==============================
+   GLOBAL RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  color: #111827;
+
+  background-color: var(--auren-bg);
+
+  background-image:
+    radial-gradient(
+      ellipse at 8% 5%,
+      rgba(199, 185, 255, 0.22),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 18%,
+      rgba(244, 194, 255, 0.16),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(199, 210, 254, 0.18),
+      transparent 40%
+    );
+
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+/* ==============================
+   THEME COLORS
+================================ */
+
+@theme {
+  --color-rabbit-red: #ea2e00;
+
+  --color-auren-primary: #4f46e5;
+  --color-auren-secondary: #7c3aed;
+  --color-auren-accent: #ec4899;
+
+  --color-auren-dark: #111827;
+  --color-auren-light: #f8fafc;
+
+  --color-auren-soft: #f3f0ff;
+}
+
+
+/* ==============================
+   GLOBAL BACKGROUND CLASSES
+================================ */
+
+@layer components {
+
+  /* Main page background */
+
+  .auren-page-bg {
+    background-color: #f8f7ff;
+
+    background-image:
+      radial-gradient(
+        ellipse at 5% 0%,
+        rgba(199, 185, 255, 0.25),
+        transparent 35%
+      ),
+      radial-gradient(
+        ellipse at 95% 15%,
+        rgba(244, 194, 255, 0.18),
+        transparent 30%
+      );
+  }
+
+
+  /* Soft lavender section */
+
+  .auren-section-bg {
+    background:
+      linear-gradient(
+        135deg,
+        #faf9ff 0%,
+        #f3f0ff 50%,
+        #faf5ff 100%
+      );
+  }
+
+
+  /* Soft pink section */
+
+  .auren-pink-bg {
+    background:
+      linear-gradient(
+        135deg,
+        #fff7fb 0%,
+        #fff0f6 50%,
+        #faf5ff 100%
+      );
+  }
+
+
+  /* White glass surface */
+
+  .auren-surface {
+    background: rgba(255, 255, 255, 0.82);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow: var(--auren-shadow);
+  }
+
+
+  /* Soft gradient surface */
+
+  .auren-soft-surface {
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.96),
+        rgba(243, 240, 255, 0.92)
+      );
+
+    border: 1px solid rgba(199, 185, 255, 0.3);
+
+    box-shadow: var(--auren-shadow);
+  }
+
+
+  /* ==============================
+     GRADIENT BACKGROUNDS
+  ================================ */
+
+  .auren-gradient {
+    @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600;
+  }
+
+  .auren-gradient-reverse {
+    @apply bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600;
+  }
+
+  .auren-gradient-text {
+    @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent;
+  }
+
+  .auren-gradient-border {
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(
+        135deg,
+        #4f46e5,
+        #9333ea,
+        #ec4899
+      ) border-box;
+
+    border: 1px solid transparent;
+  }
+
+
+  /* ==============================
+     BUTTONS
+  ================================ */
+
+  .auren-button {
+    @apply relative inline-flex items-center justify-center gap-2
+    bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600
+    text-white font-semibold px-7 py-3.5 rounded-xl
+    shadow-lg shadow-indigo-500/25
+    hover:shadow-xl hover:shadow-purple-500/40
+    hover:-translate-y-1 hover:scale-[1.02]
+    active:scale-95
+    transition-all duration-300 ease-in-out;
+  }
+
+  .auren-outline-button {
+    @apply inline-flex items-center justify-center
+    border border-indigo-500 text-indigo-600
+    font-semibold px-7 py-3.5 rounded-xl
+    hover:bg-gradient-to-r hover:from-indigo-600 hover:to-purple-600
+    hover:text-white hover:border-transparent
+    hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/20
+    active:scale-95
+    transition-all duration-300 ease-in-out;
+  }
+
+
+  /* ==============================
+     CARDS
+  ================================ */
+
+  .auren-card {
+    @apply bg-white rounded-2xl border border-gray-100
+    shadow-sm
+    hover:shadow-xl hover:shadow-indigo-100/70
+    hover:-translate-y-2
+    transition-all duration-300 ease-in-out;
+  }
+
+  .auren-glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+
+  /* ==============================
+     SECTION HEADINGS
+  ================================ */
+
+  .auren-section-label {
+    @apply inline-block text-xs font-bold uppercase
+    tracking-[0.25em] text-indigo-600 mb-3;
+  }
+
+  .auren-section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl
+    font-extrabold tracking-tight text-gray-900;
+  }
+
+
+  /* ==============================
+     INPUTS
+  ================================ */
+
+  .auren-input {
+    @apply w-full bg-gray-50 border border-gray-200
+    rounded-xl px-4 py-3 text-gray-800
+    outline-none
+    focus:bg-white focus:border-indigo-500
+    focus:ring-4 focus:ring-indigo-100
+    transition-all duration-300;
+  }
+
+}
+
+
+/* ==============================
+   GLOBAL ANIMATIONS
+================================ */
+
+@keyframes auren-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auren-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes auren-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+.auren-fade-up {
+  animation: auren-fade-up 0.8s ease-out both;
+}
+
+.auren-float {
+  animation: auren-float 4s ease-in-out infinite;
+}
+
+.auren-animated-gradient {
+  background-size: 200% 200%;
+  animation: auren-gradient-shift 5s ease infinite;
+}
+
+
+/* ==============================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f0ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    #4f46e5,
+    #9333ea
+  );
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
+
+
+/* ==============================
+   HORIZONTAL SCROLLBAR
+================================ */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ==============================
+   TEXT SELECTION
+================================ */
+
+::selection {
+  background: #c7d2fe;
+  color: #312e81;
+}
+
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
